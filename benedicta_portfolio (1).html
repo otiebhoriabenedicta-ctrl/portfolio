@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Benedicta Otiebhoria | Technical & Customer Support Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --white: #ffffff;
+    --off-white: #f7f9fc;
+    --blue-light: #e8f1fc;
+    --blue-mid: #b8d0f0;
+    --blue-accent: #2563eb;
+    --blue-deep: #1a3a6e;
+    --blue-soft: #4e89d8;
+    --text-dark: #0f1c2e;
+    --text-mid: #3a4a5c;
+    --text-light: #6b7f96;
+    --border: #dce8f5;
+    --card-shadow: 0 4px 24px rgba(37,99,235,0.07);
+    --card-hover: 0 8px 40px rgba(37,99,235,0.13);
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text-dark);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─────────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--blue-accent);
+    letter-spacing: -0.01em;
+  }
+  .nav-links {
+    display: flex; gap: 32px; list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-mid);
+    transition: color 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .nav-links a:hover { color: var(--blue-accent); }
+
+  /* ─── HERO ────────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 100px 5% 60px;
+    background: linear-gradient(150deg, #f0f6ff 0%, #ffffff 55%, #eaf2ff 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 560px; height: 560px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(37,99,235,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 360px; height: 360px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(78,137,216,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    width: 100%;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--blue-light);
+    color: var(--blue-accent);
+    font-size: 0.78rem; font-weight: 600;
+    padding: 6px 14px; border-radius: 100px;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    margin-bottom: 20px;
+    border: 1px solid var(--blue-mid);
+  }
+  .hero-badge span { width: 7px; height: 7px; background: var(--blue-accent); border-radius: 50%; display: inline-block; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.6rem, 5vw, 3.8rem);
+    line-height: 1.12;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--blue-accent);
+  }
+  .hero-subtitle {
+    font-size: 1.05rem;
+    color: var(--text-mid);
+    margin-bottom: 28px;
+    max-width: 440px;
+    font-weight: 400;
+  }
+  .hero-tags {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 36px;
+  }
+  .hero-tag {
+    background: var(--white);
+    border: 1px solid var(--border);
+    color: var(--text-mid);
+    font-size: 0.8rem; font-weight: 500;
+    padding: 5px 14px; border-radius: 100px;
+  }
+  .hero-btns {
+    display: flex; flex-wrap: wrap; gap: 12px;
+  }
+  .btn-primary {
+    background: var(--blue-accent);
+    color: white;
+    padding: 12px 26px; border-radius: 8px;
+    font-size: 0.9rem; font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 16px rgba(37,99,235,0.22);
+  }
+  .btn-primary:hover { background: #1a4fd8; transform: translateY(-2px); box-shadow: 0 6px 24px rgba(37,99,235,0.3); }
+  .btn-outline {
+    background: transparent;
+    color: var(--blue-accent);
+    border: 1.5px solid var(--blue-accent);
+    padding: 11px 26px; border-radius: 8px;
+    font-size: 0.9rem; font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-outline:hover { background: var(--blue-light); transform: translateY(-2px); }
+  .btn-ghost {
+    background: var(--off-white);
+    color: var(--text-mid);
+    border: 1px solid var(--border);
+    padding: 11px 26px; border-radius: 8px;
+    font-size: 0.9rem; font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-ghost:hover { background: var(--blue-light); color: var(--blue-accent); transform: translateY(-2px); }
+
+  .hero-visual {
+    display: flex; justify-content: center; align-items: center;
+  }
+  .hero-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px 32px;
+    box-shadow: var(--card-shadow);
+    width: 100%; max-width: 360px;
+  }
+  .hero-avatar {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue-accent), var(--blue-soft));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem; color: white;
+    margin-bottom: 18px;
+    box-shadow: 0 6px 20px rgba(37,99,235,0.25);
+  }
+  .hero-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.25rem; color: var(--text-dark); margin-bottom: 4px;
+  }
+  .hero-card p { font-size: 0.84rem; color: var(--text-light); margin-bottom: 22px; }
+  .stat-row {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 12px;
+    margin-bottom: 20px;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem; color: var(--blue-accent);
+    display: block;
+  }
+  .stat-label { font-size: 0.72rem; color: var(--text-light); font-weight: 500; }
+  .avail-badge {
+    display: flex; align-items: center; gap: 8px;
+    background: #f0fdf4; border: 1px solid #bbf7d0;
+    border-radius: 8px; padding: 10px 14px;
+    font-size: 0.82rem; color: #166534; font-weight: 500;
+  }
+  .avail-dot { width: 8px; height: 8px; background: #22c55e; border-radius: 50%; animation: pulse 2s infinite; }
+
+  /* ─── SECTIONS ────────────────────────────────────────── */
+  section { padding: 90px 5%; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--blue-accent);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+    color: var(--text-dark);
+    line-height: 1.2;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+  .section-sub {
+    font-size: 1rem; color: var(--text-light);
+    max-width: 560px;
+    margin-bottom: 50px;
+  }
+
+  /* ─── ABOUT ───────────────────────────────────────────── */
+  #about { background: var(--off-white); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: start;
+  }
+  .about-text p {
+    color: var(--text-mid); margin-bottom: 16px; font-size: 0.97rem;
+  }
+  .tool-grid {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px;
+  }
+  .tool-chip {
+    background: white; border: 1px solid var(--border);
+    border-radius: 8px; padding: 7px 14px;
+    font-size: 0.8rem; font-weight: 500; color: var(--text-mid);
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+  .tool-chip:hover { border-color: var(--blue-accent); color: var(--blue-accent); background: var(--blue-light); }
+  .about-highlights { display: flex; flex-direction: column; gap: 16px; }
+  .highlight-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 22px 24px;
+    box-shadow: var(--card-shadow);
+    display: flex; gap: 16px; align-items: flex-start;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .highlight-card:hover { box-shadow: var(--card-hover); transform: translateY(-2px); }
+  .h-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--blue-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+  }
+  .h-content h4 { font-size: 0.95rem; font-weight: 600; color: var(--text-dark); margin-bottom: 4px; }
+  .h-content p { font-size: 0.84rem; color: var(--text-light); }
+
+  /* ─── EXPERIENCE ──────────────────────────────────────── */
+  #experience { background: white; }
+  .exp-list { display: flex; flex-direction: column; gap: 28px; }
+  .exp-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 30px 32px;
+    box-shadow: var(--card-shadow);
+    transition: box-shadow 0.2s, transform 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .exp-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 4px; background: var(--blue-accent); border-radius: 4px 0 0 4px;
+  }
+  .exp-card:hover { box-shadow: var(--card-hover); transform: translateY(-2px); }
+  .exp-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    flex-wrap: wrap; gap: 12px; margin-bottom: 6px;
+  }
+  .exp-role { font-size: 1.08rem; font-weight: 700; color: var(--text-dark); }
+  .exp-date {
+    font-size: 0.78rem; font-weight: 600; color: var(--blue-accent);
+    background: var(--blue-light); padding: 4px 12px; border-radius: 100px;
+    border: 1px solid var(--blue-mid);
+  }
+  .exp-company { font-size: 0.9rem; color: var(--text-mid); font-weight: 500; margin-bottom: 18px; }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .exp-bullets li {
+    font-size: 0.88rem; color: var(--text-mid);
+    padding-left: 18px; position: relative; line-height: 1.6;
+  }
+  .exp-bullets li::before {
+    content: '▸'; position: absolute; left: 0;
+    color: var(--blue-accent); font-size: 0.75rem; top: 3px;
+  }
+
+  /* ─── PROJECTS ────────────────────────────────────────── */
+  #projects { background: var(--off-white); }
+  .projects-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+  .project-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden;
+    box-shadow: var(--card-shadow);
+    transition: box-shadow 0.2s, transform 0.2s;
+    display: flex; flex-direction: column;
+  }
+  .project-card:hover { box-shadow: var(--card-hover); transform: translateY(-3px); }
+  .project-header {
+    background: linear-gradient(135deg, var(--blue-accent), var(--blue-soft));
+    padding: 28px 24px 22px;
+    color: white;
+  }
+  .project-icon { font-size: 2rem; margin-bottom: 12px; }
+  .project-header h3 { font-family: 'DM Serif Display', serif; font-size: 1.1rem; line-height: 1.3; }
+  .project-body { padding: 22px 24px; flex: 1; display: flex; flex-direction: column; }
+  .project-desc { font-size: 0.86rem; color: var(--text-mid); margin-bottom: 18px; flex: 1; }
+  .project-features { margin-bottom: 18px; }
+  .project-features h5 { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-light); margin-bottom: 8px; }
+  .feature-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .feature-list li { font-size: 0.82rem; color: var(--text-mid); padding-left: 16px; position: relative; }
+  .feature-list li::before { content: '✓'; position: absolute; left: 0; color: var(--blue-accent); font-size: 0.75rem; font-weight: 700; }
+  .tech-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tech-pill {
+    font-size: 0.74rem; font-weight: 600; padding: 3px 10px;
+    background: var(--blue-light); color: var(--blue-accent);
+    border-radius: 100px; border: 1px solid var(--blue-mid);
+  }
+
+  /* ─── SKILLS ─────────────────────────────────────────── */
+  #skills { background: white; }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .skill-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px;
+    box-shadow: var(--card-shadow);
+  }
+  .skill-card-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem; color: var(--text-dark);
+    margin-bottom: 20px; padding-bottom: 12px;
+    border-bottom: 2px solid var(--blue-light);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .skill-icon { font-size: 1.2rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-tag {
+    font-size: 0.8rem; font-weight: 500;
+    padding: 5px 13px; border-radius: 6px;
+    background: var(--off-white); color: var(--text-mid);
+    border: 1px solid var(--border);
+    transition: all 0.18s;
+  }
+  .skill-tag:hover { background: var(--blue-light); color: var(--blue-accent); border-color: var(--blue-mid); }
+
+  /* ─── TESTIMONIALS ────────────────────────────────────── */
+  #testimonials { background: var(--off-white); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+  .testimonial-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px;
+    box-shadow: var(--card-shadow);
+    transition: box-shadow 0.2s, transform 0.2s;
+    position: relative;
+  }
+  .testimonial-card:hover { box-shadow: var(--card-hover); transform: translateY(-2px); }
+  .quote-mark {
+    font-family: 'DM Serif Display', serif;
+    font-size: 4rem; color: var(--blue-light);
+    line-height: 1; margin-bottom: 8px;
+    display: block;
+  }
+  .testimonial-text {
+    font-size: 0.92rem; color: var(--text-mid);
+    font-style: italic; line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; font-weight: 700; color: white;
+    flex-shrink: 0;
+  }
+  .author-name { font-size: 0.88rem; font-weight: 700; color: var(--text-dark); }
+  .author-role { font-size: 0.78rem; color: var(--text-light); }
+  .star-row { display: flex; gap: 2px; margin-bottom: 14px; }
+  .star { color: #f59e0b; font-size: 0.9rem; }
+
+  /* ─── CONTACT ─────────────────────────────────────────── */
+  #contact { background: white; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .contact-info h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem; color: var(--text-dark); margin-bottom: 8px;
+  }
+  .contact-info p { font-size: 0.95rem; color: var(--text-light); margin-bottom: 30px; }
+  .contact-items { display: flex; flex-direction: column; gap: 14px; }
+  .contact-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 18px; border-radius: var(--radius-sm);
+    border: 1px solid var(--border); background: var(--off-white);
+    text-decoration: none; transition: all 0.2s;
+  }
+  .contact-item:hover { border-color: var(--blue-accent); background: var(--blue-light); }
+  .c-icon {
+    width: 40px; height: 40px; border-radius: 9px;
+    background: var(--blue-light); display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .c-label { font-size: 0.75rem; color: var(--text-light); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+  .c-value { font-size: 0.9rem; color: var(--text-dark); font-weight: 500; }
+
+  .contact-cta {
+    background: linear-gradient(135deg, var(--blue-accent) 0%, #1a4fd8 100%);
+    border-radius: 20px; padding: 40px 36px; color: white;
+    text-align: center;
+  }
+  .contact-cta h3 { font-family: 'DM Serif Display', serif; font-size: 1.6rem; margin-bottom: 10px; }
+  .contact-cta p { font-size: 0.93rem; opacity: 0.85; margin-bottom: 28px; }
+  .btn-white {
+    background: white; color: var(--blue-accent);
+    padding: 13px 30px; border-radius: 8px;
+    font-size: 0.9rem; font-weight: 700;
+    text-decoration: none; display: inline-block;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+  .remote-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 100px; padding: 6px 14px;
+    font-size: 0.8rem; font-weight: 600; color: white;
+    margin-bottom: 20px;
+  }
+
+  /* ─── FOOTER ─────────────────────────────────────────── */
+  footer {
+    background: var(--text-dark);
+    color: rgba(255,255,255,0.5);
+    text-align: center; padding: 28px 5%;
+    font-size: 0.82rem;
+  }
+  footer span { color: var(--blue-soft); }
+
+  /* ─── DIVIDER ─────────────────────────────────────────── */
+  .divider {
+    width: 48px; height: 3px; background: var(--blue-accent);
+    border-radius: 2px; margin-bottom: 18px;
+  }
+
+  /* ─── RESPONSIVE ──────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .about-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 60px 5%; }
+    .hero { padding: 90px 5% 50px; }
+  }
+
+  /* ─── SCROLL ANIMATIONS ───────────────────────────────── */
+  .fade-in {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Benedicta O.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-content fade-in">
+      <div class="hero-badge"><span></span>Available for Remote Work</div>
+      <h1>Benedicta<br /><em>Otiebhoria</em></h1>
+      <p class="hero-subtitle">
+        Technical & Customer Support Specialist — Passionate about solving technical issues, building trust, and delivering exceptional customer support.
+      </p>
+      <div class="hero-tags">
+        <span class="hero-tag">🔧 Technical Support</span>
+        <span class="hero-tag">💬 Customer Support</span>
+        <span class="hero-tag">📊 CRM & Sales Support</span>
+      </div>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">Contact Me</a>
+        <a href="#experience" class="btn-outline">View Experience</a>
+        <a href="mailto:otiebhoriabenedicta@gmail.com" class="btn-ghost">Let's Work Together</a>
+      </div>
+    </div>
+    <div class="hero-visual fade-in">
+      <div class="hero-card">
+        <div class="hero-avatar">BO</div>
+        <h3>Benedicta Otiebhoria</h3>
+        <p>Technical & Customer Support Specialist</p>
+        <div class="stat-row">
+          <div class="stat-item">
+            <span class="stat-num">3+</span>
+            <span class="stat-label">Years Exp.</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">92%</span>
+            <span class="stat-label">Appt. Rate</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">40%</span>
+            <span class="stat-label">Data Accuracy</span>
+          </div>
+        </div>
+        <div class="avail-badge">
+          <span class="avail-dot"></span>
+          Open to Remote Opportunities
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">About Me</div>
+    <div class="divider"></div>
+    <div class="about-grid">
+      <div class="about-text fade-in">
+        <h2 class="section-title">Turning complex problems into clear solutions</h2>
+        <p>I'm a passionate Technical and Customer Support Specialist with <strong>3+ years of experience</strong> in troubleshooting software, cloud, and user issues while delivering excellent customer experiences.</p>
+        <p>Skilled in technical support, SaaS support, ticket management, and customer communication — with hands-on knowledge of cloud and DevOps tools. I'm dedicated to solving problems efficiently, supporting users with professionalism, and helping customers succeed through clear communication and reliable technical assistance.</p>
+        <p>I thrive in remote, fast-paced environments where precision, empathy, and technical knowledge come together to create outstanding support experiences for clients and teams worldwide.</p>
+        <div class="tool-grid">
+          <span class="tool-chip">HubSpot CRM</span>
+          <span class="tool-chip">Zendesk</span>
+          <span class="tool-chip">Freshdesk</span>
+          <span class="tool-chip">Jira Service Mgmt</span>
+          <span class="tool-chip">Slack</span>
+          <span class="tool-chip">GitHub</span>
+          <span class="tool-chip">Docker</span>
+          <span class="tool-chip">Kubernetes</span>
+          <span class="tool-chip">AWS</span>
+        </div>
+      </div>
+      <div class="about-highlights fade-in">
+        <div class="highlight-card">
+          <div class="h-icon">🎯</div>
+          <div class="h-content">
+            <h4>Technical Troubleshooting</h4>
+            <p>Expert in diagnosing hardware, software, cloud, and SaaS issues across multiple platforms and environments.</p>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <div class="h-icon">🤝</div>
+          <div class="h-content">
+            <h4>Customer-Centric Communication</h4>
+            <p>Delivering clear, professional, empathetic support through email, chat, and video — consistently exceeding SLA targets.</p>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <div class="h-icon">📊</div>
+          <div class="h-content">
+            <h4>CRM & Sales Pipeline Support</h4>
+            <p>Managing leads, qualifying prospects, and building data-driven pipelines using HubSpot, Apollo, and Lemlist.</p>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <div class="h-icon">☁️</div>
+          <div class="h-content">
+            <h4>Cloud & DevOps Awareness</h4>
+            <p>Supporting CI/CD pipelines, cloud infrastructure, Docker containers, and Kubernetes deployments alongside engineering teams.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label">Work History</div>
+    <div class="divider"></div>
+    <h2 class="section-title">Professional Experience</h2>
+    <p class="section-sub">Delivering results across remote roles in technical support, customer success, and sales operations.</p>
+    <div class="exp-list">
+
+      <div class="exp-card fade-in">
+        <div class="exp-top">
+          <div>
+            <div class="exp-role">Customer Acquisition Specialist</div>
+            <div class="exp-company">📍 Kodecraft Mobile App Development Agency &nbsp;·&nbsp; Michigan, USA (Remote)</div>
+          </div>
+          <span class="exp-date">Nov 2025 – Present</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Execute 30–50 targeted cold calls daily via Zoom Phone, sustaining an 85–92% weekly appointment-setting success rate, consistently above team benchmark.</li>
+          <li>Generate and qualify leads using Lemlist and Apollo, improving prospect data accuracy by 40% and reducing unqualified outreach by one-third.</li>
+          <li>Convert warm pipeline into 15–20 confirmed weekly appointments via Calendly and Google Calendar, directly fueling the sales team's revenue pipeline.</li>
+          <li>Drive a 28% uplift in lead-to-opportunity conversion rate through disciplined follow-up cadences and personalized re-engagement messaging.</li>
+          <li>Produce weekly Excel performance dashboards that increased team visibility and tracking efficiency by 35%, enabling data-driven coaching decisions.</li>
+          <li>Identify new business opportunities through LinkedIn prospecting, cold outreach, and inbound inquiry management across multiple verticals.</li>
+        </ul>
+      </div>
+
+      <div class="exp-card fade-in">
+        <div class="exp-top">
+          <div>
+            <div class="exp-role">Technical Support Specialist</div>
+            <div class="exp-company">📍 Supreme Company &nbsp;·&nbsp; USA (Remote)</div>
+          </div>
+          <span class="exp-date">Sep 2024 – Nov 2025</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Provided comprehensive technical support via email, chat, and video calls — resolving hardware, software, and network issues for a distributed client base.</li>
+          <li>Troubleshot cloud and SaaS platform issues; managed and resolved support tickets within SLA timelines with consistent high satisfaction scores.</li>
+          <li>Escalated complex technical issues to engineering teams; documented troubleshooting steps and created knowledge base articles for future reference.</li>
+          <li>Guided users through system configurations, API troubleshooting, and application setup; monitored system performance and identified service disruptions.</li>
+          <li>Collaborated with DevOps and engineering teams to investigate logs, system alerts, and root causes; supported CI/CD deployment troubleshooting.</li>
+          <li>Managed user access, permissions, and account recovery; provided onboarding assistance for new users and clients.</li>
+          <li>Performed basic Linux and cloud infrastructure troubleshooting; maintained accurate records of all customer interactions and resolutions.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label">Portfolio</div>
+    <div class="divider"></div>
+    <h2 class="section-title">Featured Projects</h2>
+    <p class="section-sub">Practical systems demonstrating real-world technical support and customer success capabilities.</p>
+    <div class="projects-grid">
+
+      <div class="project-card fade-in">
+        <div class="project-header">
+          <div class="project-icon">🎫</div>
+          <h3>Help Desk Ticket Simulation System</h3>
+        </div>
+        <div class="project-body">
+          <p class="project-desc">A mini support center where users can submit tickets, track ticket status, and receive support responses — replicating a real-world customer service workflow.</p>
+          <div class="project-features">
+            <h5>What it demonstrates</h5>
+            <ul class="feature-list">
+              <li>Customer support workflow design</li>
+              <li>Troubleshooting process management</li>
+              <li>Database handling & ticket routing</li>
+              <li>Professional communication skills</li>
+            </ul>
+          </div>
+          <div class="tech-pills">
+            <span class="tech-pill">React</span>
+            <span class="tech-pill">Node.js</span>
+            <span class="tech-pill">Supabase</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-in">
+        <div class="project-header" style="background: linear-gradient(135deg,#1a3a6e,#2563eb);">
+          <div class="project-icon">📚</div>
+          <h3>Technical Knowledge Base Website</h3>
+        </div>
+        <div class="project-body">
+          <p class="project-desc">A support documentation portal with how-to articles covering password resets, DNS fixes, Docker troubleshooting, and VPN issues — built for self-service support.</p>
+          <div class="project-features">
+            <h5>What it demonstrates</h5>
+            <ul class="feature-list">
+              <li>Technical writing & documentation</li>
+              <li>Customer education & onboarding</li>
+              <li>Knowledge base architecture</li>
+              <li>Self-service support enablement</li>
+            </ul>
+          </div>
+          <div class="tech-pills">
+            <span class="tech-pill">Notion</span>
+            <span class="tech-pill">GitBook</span>
+            <span class="tech-pill">Docusaurus</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-in">
+        <div class="project-header" style="background: linear-gradient(135deg,#0f4c8a,#4e89d8);">
+          <div class="project-icon">📡</div>
+          <h3>Cloud Server Monitoring Dashboard</h3>
+        </div>
+        <div class="project-body">
+          <p class="project-desc">A live monitoring dashboard tracking CPU usage, RAM, server uptime, and alerts — enabling proactive incident detection and faster response times.</p>
+          <div class="project-features">
+            <h5>What it demonstrates</h5>
+            <ul class="feature-list">
+              <li>System monitoring & alerting</li>
+              <li>DevOps support knowledge</li>
+              <li>Incident detection & escalation</li>
+              <li>Infrastructure observability</li>
+            </ul>
+          </div>
+          <div class="tech-pills">
+            <span class="tech-pill">Grafana</span>
+            <span class="tech-pill">Prometheus</span>
+            <span class="tech-pill">Docker</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">Expertise</div>
+    <div class="divider"></div>
+    <h2 class="section-title">Technical Skills</h2>
+    <p class="section-sub">A well-rounded skill set spanning support tools, cloud platforms, and DevOps fundamentals.</p>
+    <div class="skills-grid">
+
+      <div class="skill-card fade-in">
+        <div class="skill-card-title"><span class="skill-icon">🔧</span> Support & Troubleshooting</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Hardware & Software Troubleshooting</span>
+          <span class="skill-tag">Windows / Linux / macOS</span>
+          <span class="skill-tag">Remote Desktop Support</span>
+          <span class="skill-tag">SaaS Application Support</span>
+          <span class="skill-tag">API Troubleshooting</span>
+          <span class="skill-tag">Log Analysis</span>
+          <span class="skill-tag">System Monitoring</span>
+          <span class="skill-tag">Identity & Access Management</span>
+          <span class="skill-tag">Incident Management & Escalation</span>
+        </div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-card-title"><span class="skill-icon">🎫</span> Ticketing & CRM Systems</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Zendesk</span>
+          <span class="skill-tag">Freshdesk</span>
+          <span class="skill-tag">Jira Service Management</span>
+          <span class="skill-tag">HubSpot CRM</span>
+          <span class="skill-tag">Lemlist</span>
+          <span class="skill-tag">Apollo</span>
+          <span class="skill-tag">Calendly</span>
+          <span class="skill-tag">Slack</span>
+          <span class="skill-tag">Email & Chat Support</span>
+        </div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-card-title"><span class="skill-icon">☁️</span> Cloud & Infrastructure</div>
+        <div class="skill-tags">
+          <span class="skill-tag">AWS</span>
+          <span class="skill-tag">Microsoft Azure</span>
+          <span class="skill-tag">Google Cloud</span>
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">Kubernetes</span>
+          <span class="skill-tag">Linux Basics</span>
+          <span class="skill-tag">CI/CD Troubleshooting</span>
+          <span class="skill-tag">GitHub</span>
+          <span class="skill-tag">Grafana / Prometheus</span>
+        </div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-card-title"><span class="skill-icon">🌐</span> Networking & Documentation</div>
+        <div class="skill-tags">
+          <span class="skill-tag">DNS Fundamentals</span>
+          <span class="skill-tag">VPN Configuration</span>
+          <span class="skill-tag">TCP/IP & DHCP</span>
+          <span class="skill-tag">Bash & PowerShell</span>
+          <span class="skill-tag">MySQL / PostgreSQL</span>
+          <span class="skill-tag">Technical Documentation</span>
+          <span class="skill-tag">Knowledge Base Writing</span>
+          <span class="skill-tag">Excel Dashboards</span>
+          <span class="skill-tag">LinkedIn Prospecting</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-inner">
+    <div class="section-label">Testimonials</div>
+    <div class="divider"></div>
+    <h2 class="section-title">What Clients & Colleagues Say</h2>
+    <p class="section-sub">Consistent feedback reflecting professionalism, reliability, and technical depth.</p>
+    <div class="testimonials-grid">
+
+      <div class="testimonial-card fade-in">
+        <div class="star-row">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <span class="quote-mark">"</span>
+        <p class="testimonial-text">Benedicta is highly organized, professional, and proactive in support and communication. She consistently resolves issues quickly and keeps clients well-informed throughout.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background: linear-gradient(135deg,#2563eb,#4e89d8);">JM</div>
+          <div>
+            <div class="author-name">James M.</div>
+            <div class="author-role">Operations Manager, Kodecraft Agency</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-in">
+        <div class="star-row">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <span class="quote-mark">"</span>
+        <p class="testimonial-text">Great attention to detail and excellent follow-up management. Benedicta's ability to track tickets and ensure nothing slips through the cracks is truly impressive for a remote professional.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background: linear-gradient(135deg,#1a3a6e,#2563eb);">SR</div>
+          <div>
+            <div class="author-name">Sarah R.</div>
+            <div class="author-role">Technical Lead, Supreme Company</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-in">
+        <div class="star-row">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <span class="quote-mark">"</span>
+        <p class="testimonial-text">Strong communication and lead research skills. Benedicta has great technical management abilities and a natural talent for bridging the gap between sales and support teams effectively.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background: linear-gradient(135deg,#0f4c8a,#4e89d8);">AK</div>
+          <div>
+            <div class="author-name">Alex K.</div>
+            <div class="author-role">Sales Director, Remote Team</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label">Get in Touch</div>
+    <div class="divider"></div>
+    <div class="contact-grid">
+      <div class="contact-info fade-in">
+        <h3>Let's work together</h3>
+        <p>Open to remote opportunities worldwide. Whether you need technical support, customer success, or CRM expertise — let's connect.</p>
+        <div class="contact-items">
+          <a href="mailto:otiebhoriabenedicta@gmail.com" class="contact-item">
+            <div class="c-icon">✉️</div>
+            <div>
+              <div class="c-label">Email</div>
+              <div class="c-value">otiebhoriabenedicta@gmail.com</div>
+            </div>
+          </a>
+          <a href="https://www.linkedin.com/in/benedicta-otiebhoria-26054b284" target="_blank" class="contact-item">
+            <div class="c-icon">💼</div>
+            <div>
+              <div class="c-label">LinkedIn</div>
+              <div class="c-value">benedicta-otiebhoria</div>
+            </div>
+          </a>
+          <div class="contact-item">
+            <div class="c-icon">📍</div>
+            <div>
+              <div class="c-label">Location</div>
+              <div class="c-value">Benin City, Nigeria</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon">🌍</div>
+            <div>
+              <div class="c-label">Availability</div>
+              <div class="c-value">Open to Remote Opportunities</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-cta fade-in">
+        <div class="remote-badge">🌍 Remote-Ready Professional</div>
+        <h3>Ready to make an impact on your team</h3>
+        <p>Passionate, organized, AI-savvy, and client-focused — I bring the reliability and technical depth your support operations need.</p>
+        <a href="mailto:otiebhoriabenedicta@gmail.com" class="btn-white">Send Me a Message →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>Benedicta Otiebhoria</span> · Technical & Customer Support Specialist · Built for international remote clients and agencies.</p>
+</footer>
+
+<script>
+  // Scroll-based fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
